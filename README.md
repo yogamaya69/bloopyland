@@ -3,247 +3,303 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Crazy Fun from RMS – Super Tendência. Absurdamente Viral.</title>
-  <meta name="description" content="Crazy Fun from RMS – Mystery Dumplings. Super Tendência. Absurdamente Viral." />
-
-  <!-- Tailwind CSS via CDN (sem build necessária) -->
-  <script src="https://cdn.tailwindcss.com"></script>
-
-  <!-- Lucide Icons via CDN -->
-  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+  <title>Bloopy Fun Squishy | Em Construção</title>
 
   <style>
-    /* ── Fonte ── */
-    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap');
-
-    * { font-family: 'Inter', system-ui, sans-serif; box-sizing: border-box; }
-
-    /* ── Animação do sunburst ── */
-    @keyframes spin-slow { to { transform: rotate(360deg); } }
-    .animate-spin-slow { animation: spin-slow 40s linear infinite; }
-
-    .sunburst {
-      background: repeating-conic-gradient(
-        from 0deg,
-        transparent 0deg,
-        transparent 10deg,
-        rgba(255,255,255,0.12) 10deg,
-        rgba(255,255,255,0.12) 20deg
-      );
+    :root {
+      --yellow: #ffc400;
+      --orange: #ff9f1c;
+      --cream: #fff7e6;
+      --brown: #7a4a1f;
+      --dark: #1d1d1d;
+      --pink: #ff8fb3;
+      --blue: #bfe9ff;
     }
 
-    /* ── Animação suave do logo ── */
-    @keyframes float {
-      0%, 100% { transform: rotate(-3deg) translateY(0); }
-      50%       { transform: rotate(-3deg) translateY(-5px); }
-    }
-    .logo-float { animation: float 4s ease-in-out infinite; }
-    .logo-float:hover { animation: none; transform: rotate(0deg); transition: transform .3s ease; }
-
-    /* ── Efeito shimmer no banner placeholder ── */
-    @keyframes shimmer {
-      0%   { background-position: -400px 0; }
-      100% { background-position:  400px 0; }
-    }
-    .shimmer {
-      background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.07) 50%, rgba(255,255,255,0) 100%);
-      background-size: 400px 100%;
-      animation: shimmer 2.5s infinite linear;
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
     }
 
-    /* ── Scrollbar discreta ── */
-    ::-webkit-scrollbar { width: 6px; }
-    ::-webkit-scrollbar-track { background: #1a0b3b; }
-    ::-webkit-scrollbar-thumb { background: #9d36d4; border-radius: 3px; }
+    body {
+      min-height: 100vh;
+      font-family: Arial, Helvetica, sans-serif;
+      background:
+        radial-gradient(circle at top left, #d8f4ff 0%, transparent 35%),
+        radial-gradient(circle at bottom right, #ffe1a8 0%, transparent 35%),
+        linear-gradient(180deg, #fffdf8 0%, #fff3d8 100%);
+      color: var(--dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 32px 18px;
+      overflow-x: hidden;
+    }
 
-    /* ── Glow no botão de redes sociais no hover ── */
-    .social-icon { transition: color .2s, filter .2s; }
-    .social-icon:hover { color: #fff; filter: drop-shadow(0 0 6px #f472b6); }
+    .page {
+      width: 100%;
+      max-width: 1100px;
+      text-align: center;
+      position: relative;
+    }
 
-    /* ── Nav link ativo ── */
-    .nav-active { border-bottom: 2px solid #ec4899; color: #fff; padding-bottom: 2px; }
-  </style>
+    .badge {
+      display: inline-block;
+      background: #ffffff;
+      color: var(--brown);
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 14px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      box-shadow: 0 8px 22px rgba(122, 74, 31, 0.12);
+      margin-bottom: 28px;
+    }
 
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            brand: {
-              dark:   '#1a0b3b',
-              deeper: '#1f0a59',
-              mid:    '#2f1385',
-              purple: '#6525c9',
-              violet: '#9d36d4',
-              pink:   '#ec4899',
-            }
-          }
-        }
+    .logo {
+      margin-bottom: 30px;
+      line-height: 0.9;
+      user-select: none;
+    }
+
+    .logo .mystery {
+      display: block;
+      font-size: clamp(54px, 10vw, 130px);
+      font-weight: 900;
+      color: #ffffff;
+      letter-spacing: -4px;
+      text-transform: uppercase;
+      text-shadow:
+        0 4px 0 #f4dfb8,
+        0 8px 0 #e7c06a,
+        0 16px 30px rgba(0, 0, 0, 0.22);
+      transform: rotate(-2deg);
+    }
+
+    .logo .dumpling {
+      display: block;
+      font-size: clamp(42px, 7vw, 90px);
+      font-weight: 900;
+      color: var(--yellow);
+      letter-spacing: -2px;
+      text-transform: uppercase;
+      text-shadow:
+        0 4px 0 #e89a00,
+        0 8px 0 #c87800,
+        0 16px 26px rgba(0, 0, 0, 0.20);
+      margin-top: 8px;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.82);
+      backdrop-filter: blur(14px);
+      border-radius: 36px;
+      padding: clamp(28px, 5vw, 58px);
+      box-shadow:
+        0 30px 80px rgba(122, 74, 31, 0.16),
+        inset 0 0 0 2px rgba(255, 255, 255, 0.7);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      width: 260px;
+      height: 260px;
+      background: radial-gradient(circle, rgba(255, 196, 0, 0.35), transparent 70%);
+      top: -90px;
+      right: -80px;
+      border-radius: 50%;
+    }
+
+    .card::after {
+      content: "";
+      position: absolute;
+      width: 220px;
+      height: 220px;
+      background: radial-gradient(circle, rgba(255, 143, 179, 0.25), transparent 70%);
+      bottom: -90px;
+      left: -80px;
+      border-radius: 50%;
+    }
+
+    .content {
+      position: relative;
+      z-index: 2;
+    }
+
+    h1 {
+      font-size: clamp(30px, 5vw, 56px);
+      color: var(--brown);
+      margin-bottom: 18px;
+      font-weight: 900;
+    }
+
+    p {
+      max-width: 780px;
+      margin: 0 auto;
+      font-size: clamp(17px, 2.2vw, 22px);
+      line-height: 1.55;
+      color: #3b2b1f;
+    }
+
+    .highlight {
+      color: var(--orange);
+      font-weight: 900;
+    }
+
+    .soon {
+      margin: 34px auto 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--yellow);
+      color: #3b2600;
+      padding: 16px 28px;
+      border-radius: 999px;
+      font-weight: 900;
+      font-size: clamp(16px, 2vw, 20px);
+      box-shadow:
+        0 8px 0 #d98a00,
+        0 18px 28px rgba(216, 138, 0, 0.22);
+    }
+
+    .dumpling-character {
+      width: 150px;
+      height: 120px;
+      margin: 38px auto 0;
+      background: linear-gradient(180deg, #ffd35b 0%, #ffad19 100%);
+      border-radius: 55% 55% 48% 48%;
+      box-shadow:
+        inset -12px -16px 20px rgba(186, 103, 0, 0.18),
+        inset 10px 12px 22px rgba(255, 255, 255, 0.35),
+        0 18px 32px rgba(122, 74, 31, 0.22);
+      position: relative;
+    }
+
+    .dumpling-character::before {
+      content: "";
+      position: absolute;
+      top: -8px;
+      left: 50%;
+      width: 52px;
+      height: 28px;
+      transform: translateX(-50%);
+      border-radius: 50%;
+      background:
+        radial-gradient(circle at 50% 0%, #ffe38a 0 35%, transparent 36%),
+        linear-gradient(90deg, transparent 0 15%, rgba(168, 92, 0, 0.14) 16% 18%, transparent 19% 31%, rgba(168, 92, 0, 0.14) 32% 34%, transparent 35% 100%);
+    }
+
+    .eye {
+      position: absolute;
+      top: 48px;
+      width: 22px;
+      height: 22px;
+      background: #1d1d1d;
+      border-radius: 50%;
+      box-shadow: inset 5px 5px 0 rgba(255,255,255,0.85);
+    }
+
+    .eye.left {
+      left: 38px;
+    }
+
+    .eye.right {
+      right: 38px;
+    }
+
+    .smile {
+      position: absolute;
+      left: 50%;
+      top: 66px;
+      width: 28px;
+      height: 16px;
+      border-bottom: 4px solid #9c5a00;
+      border-radius: 0 0 30px 30px;
+      transform: translateX(-50%);
+    }
+
+    .cheek {
+      position: absolute;
+      top: 72px;
+      width: 24px;
+      height: 12px;
+      background: var(--pink);
+      border-radius: 50%;
+      opacity: 0.8;
+    }
+
+    .cheek.left {
+      left: 20px;
+    }
+
+    .cheek.right {
+      right: 20px;
+    }
+
+    footer {
+      margin-top: 28px;
+      font-size: 14px;
+      color: #7a4a1f;
+      font-weight: 700;
+    }
+
+    @media (max-width: 600px) {
+      .logo .mystery {
+        letter-spacing: -2px;
+      }
+
+      .card {
+        border-radius: 28px;
+      }
+
+      .soon {
+        width: 100%;
+        justify-content: center;
       }
     }
-  </script>
+  </style>
 </head>
 
-<body class="min-h-screen bg-[#1a0b3b] flex items-center justify-center p-2 md:p-6 text-white antialiased">
+<body>
+  <main class="page">
+    <div class="badge">Bloopy Fun Squishy</div>
 
-  <!-- ─── Container Principal ─── -->
-  <div class="w-full max-w-7xl bg-gradient-to-br from-[#2f1385] via-[#6525c9] to-[#9d36d4]
-              rounded-2xl md:rounded-[2rem] shadow-2xl relative overflow-hidden flex flex-col min-h-[90vh]">
-
-    <!-- Sunburst de fundo -->
-    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2
-                w-[200%] h-[200%] sunburst animate-spin-slow pointer-events-none opacity-50"></div>
-
-    <!-- Overlay suavizador -->
-    <div class="absolute inset-0 bg-gradient-to-t from-transparent via-[#6525c9]/25 to-[#2f1385]/80
-                pointer-events-none"></div>
-
-    <!-- ─── Header / Navegação ─── -->
-    <header class="relative z-30 flex items-center justify-between
-                   bg-[#1f0a59] mx-4 mt-4 px-5 py-4 rounded-xl shadow-lg">
-
-      <!-- Logo + Tagline -->
-      <div class="flex items-center gap-4">
-
-        <!-- Logo SVG (com fallback elegante) -->
-        <img
-          id="logo-img"
-          src="logo.svg"
-          alt="Crazy Fun from RMS"
-          class="h-14 md:h-18 w-auto logo-float drop-shadow-lg cursor-pointer select-none"
-          onerror="handleLogoError()"
-        />
-
-        <!-- Fallback quando logo.svg não existe -->
-        <div id="logo-fallback" style="display:none;"
-          class="flex items-center gap-2 bg-purple-900/50 border border-dashed border-white/30
-                 px-4 py-2 rounded-lg logo-float cursor-default select-none">
-          <span class="text-pink-300 font-mono text-xs font-bold tracking-wider">logo.svg</span>
-        </div>
-
-        <!-- Tagline (só desktop) -->
-        <div class="hidden lg:block border-l border-purple-400/30 pl-4">
-          <p class="text-pink-300 font-bold text-[10px] uppercase tracking-[.2em]">Super Tendência.</p>
-          <p class="text-white   font-bold text-[10px] uppercase tracking-[.2em]">Absurdamente Viral.</p>
-        </div>
-      </div>
-
-      <!-- Nav + Sociais + Menu mobile -->
-      <div class="flex items-center gap-5">
-
-        <!-- Nav links (desktop) -->
-        <nav class="hidden md:flex items-center gap-6 text-sm font-bold tracking-wide">
-          <a href="#" class="nav-active hover:text-pink-400 transition-colors">INÍCIO</a>
-          <a href="#" class="text-gray-300 hover:text-white transition-colors">OS DUMPLINGS</a>
-          <a href="#" class="text-gray-300 hover:text-white transition-colors">NOVIDADES</a>
-        </nav>
-
-        <!-- Ícones sociais -->
-        <div class="flex items-center gap-4 text-pink-400">
-          <a href="#" aria-label="TikTok"    class="social-icon"><i data-lucide="music-2"   class="w-5 h-5"></i></a>
-          <a href="#" aria-label="Instagram" class="social-icon"><i data-lucide="instagram" class="w-5 h-5"></i></a>
-          <a href="#" aria-label="YouTube"   class="social-icon"><i data-lucide="youtube"   class="w-5 h-5"></i></a>
-        </div>
-
-        <!-- Botão menu mobile -->
-        <button
-          id="menu-btn"
-          aria-label="Abrir menu"
-          aria-expanded="false"
-          class="md:hidden text-white hover:text-pink-400 transition-colors"
-          onclick="toggleMenu()"
-        >
-          <i data-lucide="menu" class="w-6 h-6"></i>
-        </button>
-      </div>
-    </header>
-
-    <!-- Menu Mobile (dropdown) -->
-    <div id="mobile-menu"
-         class="relative z-30 hidden flex-col gap-3 bg-[#1f0a59]/95 mx-4 mt-1 px-6 py-5
-                rounded-xl shadow-lg text-sm font-bold tracking-wide md:hidden">
-      <a href="#" class="text-pink-400 border-b border-purple-700/40 pb-3">INÍCIO</a>
-      <a href="#" class="text-gray-300 hover:text-white transition-colors border-b border-purple-700/40 pb-3">OS DUMPLINGS</a>
-      <a href="#" class="text-gray-300 hover:text-white transition-colors">NOVIDADES</a>
+    <div class="logo" aria-label="Mystery Dumpling">
+      <span class="mystery">Mystery</span>
+      <span class="dumpling">Dumpling</span>
     </div>
 
-    <!-- ─── Área Principal do Banner ─── -->
-    <main class="relative z-20 flex-1 flex flex-col items-center justify-center p-4 md:p-10 w-full min-h-[500px]">
+    <section class="card">
+      <div class="content">
+        <h1>Estamos preparando algo especial!</h1>
 
-      <!-- Banner (imagem real) -->
-      <img
-        id="banner-img"
-        src="banner01.png"
-        alt="Banner Mystery Dumplings"
-        class="w-full h-auto max-h-[780px] object-contain relative z-10 drop-shadow-2xl
-               rounded-2xl"
-        onerror="handleBannerError()"
-      />
-
-      <!-- Placeholder quando banner01.png não existe -->
-      <div id="banner-fallback" style="display:none;"
-           class="relative w-full min-h-[400px] md:min-h-[550px] flex flex-col items-center justify-center
-                  border-2 border-dashed border-white/20 rounded-3xl bg-white/5 backdrop-blur-sm
-                  text-white/80 text-center p-8 overflow-hidden">
-
-        <!-- shimmer decorativo -->
-        <div class="absolute inset-0 shimmer rounded-3xl pointer-events-none"></div>
-
-        <!-- Ícone upload -->
-        <svg class="w-16 h-16 mb-5 opacity-50" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
-                d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/>
-        </svg>
-
-        <h2 class="font-black text-2xl md:text-4xl mb-3 tracking-tight">Área do Banner</h2>
-        <p class="text-base md:text-lg font-medium max-w-md mb-5 opacity-80">
-          Salve a arte final no repositório com o nome exato:
+        <p>
+          O site da <strong>Bloopy Fun Squishy</strong> ainda está em construção.
+          Estamos cuidando de cada detalhe para trazer uma experiência divertida,
+          fofa e cheia de surpresas para você conhecer o universo
+          <span class="highlight">Mystery Dumpling</span>.
         </p>
-        <span class="font-mono bg-purple-900/60 border border-purple-400/30 px-6 py-2 rounded-xl
-                     text-pink-300 text-xl md:text-2xl font-bold tracking-tight shadow-inner">
-          banner01.png
-        </span>
+
+        <div class="soon">🥟 Em breve no Brasil ✨</div>
+
+        <div class="dumpling-character">
+          <span class="eye left"></span>
+          <span class="eye right"></span>
+          <span class="cheek left"></span>
+          <span class="cheek right"></span>
+          <span class="smile"></span>
+        </div>
       </div>
+    </section>
 
-    </main>
-
-  </div><!-- /container -->
-
-  <!-- ─── Scripts ─── -->
-  <script>
-    // Inicializa ícones Lucide
-    lucide.createIcons();
-
-    // ── Fallback: Logo ──
-    function handleLogoError() {
-      document.getElementById('logo-img').style.display = 'none';
-      document.getElementById('logo-fallback').style.display = 'flex';
-    }
-
-    // ── Fallback: Banner ──
-    function handleBannerError() {
-      document.getElementById('banner-img').style.display = 'none';
-      document.getElementById('banner-fallback').style.display = 'flex';
-    }
-
-    // ── Menu Mobile ──
-    function toggleMenu() {
-      const menu = document.getElementById('mobile-menu');
-      const btn  = document.getElementById('menu-btn');
-      const open = menu.classList.toggle('hidden');
-      menu.classList.toggle('flex', !open);
-      btn.setAttribute('aria-expanded', String(!open));
-    }
-
-    // Fecha menu ao clicar em qualquer link dentro dele
-    document.querySelectorAll('#mobile-menu a').forEach(link => {
-      link.addEventListener('click', () => {
-        document.getElementById('mobile-menu').classList.add('hidden');
-        document.getElementById('mobile-menu').classList.remove('flex');
-        document.getElementById('menu-btn').setAttribute('aria-expanded', 'false');
-      });
-    });
-  </script>
-
+    <footer>
+      © Bloopy Fun Squishy — Todos os direitos reservados.
+    </footer>
+  </main>
 </body>
 </html>
